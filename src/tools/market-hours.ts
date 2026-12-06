@@ -18,11 +18,18 @@ export function registerMarketHoursTools(
     "Retrieve trading hours for specific stock exchanges using the Global Exchange Market Hours API. Find out the opening and closing times of global exchanges to plan your trading strategies effectively.",
     {
       exchange: z.string().describe("Exchange code (e.g., NASDAQ, NYSE)"),
+      timestamp: z
+        .number()
+        .optional()
+        .describe(
+          "Optional Unix timestamp in seconds (not milliseconds) to check the hours and open/closed state at; defaults to now"
+        ),
     },
-    async ({ exchange }) => {
+    async ({ exchange, timestamp }) => {
       try {
         const results = await marketHoursClient.getExchangeMarketHours(
-          exchange
+          exchange,
+          timestamp
         );
         return {
           content: [{ type: "text", text: JSON.stringify(results, null, 2) }],
@@ -80,10 +87,17 @@ export function registerMarketHoursTools(
   server.tool(
     "getAllExchangeMarketHours",
     "View the market hours for all exchanges. Check when different markets are active.",
-    {},
-    async () => {
+    {
+      timestamp: z
+        .number()
+        .optional()
+        .describe(
+          "Optional Unix timestamp in seconds (not milliseconds) to check the hours and open/closed state at; defaults to now"
+        ),
+    },
+    async ({ timestamp }) => {
     try {
-      const results = await marketHoursClient.getAllExchangeMarketHours();
+      const results = await marketHoursClient.getAllExchangeMarketHours(timestamp);
       return {
         content: [{ type: "text", text: JSON.stringify(results, null, 2) }],
       };

@@ -27,26 +27,30 @@ export class CalendarClient extends FMPClient {
    * Get dividend calendar for a date range
    * @param from Optional start date (YYYY-MM-DD)
    * @param to Optional end date (YYYY-MM-DD)
+   * @param page Optional page number, starting at 0
    * @returns Array of dividend calendar entries
    */
   async getDividendsCalendar(
     from?: string,
     to?: string,
+    page?: number,
   ): Promise<Dividend[]> {
-    return super.get<Dividend[]>("/dividends-calendar", { from, to });
+    return super.get<Dividend[]>("/dividends-calendar", { from, to, page });
   }
 
   /**
    * Get earnings reports for a stock symbol
    * @param symbol Stock symbol
    * @param limit Optional limit on number of results (default: 100, max: 1000)
+   * @param includeReportTimes Optional flag to include report period, confirmed/estimated flag and estimated time
    * @returns Array of earnings reports
    */
   async getEarningsReports(
     symbol: string,
     limit?: number,
+    includeReportTimes?: boolean,
   ): Promise<EarningsReport[]> {
-    return super.get<EarningsReport[]>("/earnings", { symbol, limit });
+    return super.get<EarningsReport[]>("/earnings", { symbol, limit, includeReportTimes });
   }
 
   /**
@@ -54,16 +58,18 @@ export class CalendarClient extends FMPClient {
    * @param from Optional start date (YYYY-MM-DD)
    * @param to Optional end date (YYYY-MM-DD)
    * @param includeReportTimes Optional flag to include report period, confirmed/estimated flag and estimated time
+   * @param page Optional page number, starting at 0
    * @returns Array of earnings calendar entries
    */
   async getEarningsCalendar(
     from?: string,
     to?: string,
     includeReportTimes?: boolean,
+    page?: number,
   ): Promise<EarningsReport[]> {
     return super.get<EarningsReport[]>(
       "/earnings-calendar",
-      { from, to, includeReportTimes }
+      { from, to, includeReportTimes, page }
     );
   }
 

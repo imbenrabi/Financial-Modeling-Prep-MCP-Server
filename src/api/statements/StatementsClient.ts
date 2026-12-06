@@ -474,16 +474,19 @@ export class StatementsClient extends FMPClient {
   }
 
   /**
-     * Get Average Directional Index (ADX) indicator
+     * Get owner earnings for a symbol
      * @param symbol The stock symbol
+     * @param limit Optional number of periods to return (FMP default: 5)
      */
   async getOwnerEarnings(
-    symbol: string
+    symbol: string,
+    limit?: number
   ): Promise<OwnerEarnings[]> {
     return super.get<OwnerEarnings[]>(
       "/owner-earnings",
       {
         symbol,
+        limit,
       }
     );
   }

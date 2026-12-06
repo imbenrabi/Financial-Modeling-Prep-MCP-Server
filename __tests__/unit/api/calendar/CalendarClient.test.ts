@@ -103,6 +103,18 @@ describe('CalendarClient', () => {
       expect(result).toEqual(mockData);
     });
 
+    it('should pass page', async () => {
+      mockGet.mockResolvedValue([]);
+
+      await calendarClient.getDividendsCalendar('2024-01-01', '2024-03-31', 1);
+
+      expect(mockGet).toHaveBeenCalledWith('/dividends-calendar', {
+        from: '2024-01-01',
+        to: '2024-03-31',
+        page: 1
+      });
+    });
+
     it('should handle optional date parameters', async () => {
       const mockData: Dividend[] = [];
       mockGet.mockResolvedValue(mockData);
@@ -138,6 +150,18 @@ describe('CalendarClient', () => {
         limit: 50
       });
       expect(result).toEqual(mockData);
+    });
+
+    it('should pass includeReportTimes', async () => {
+      mockGet.mockResolvedValue([]);
+
+      await calendarClient.getEarningsReports('AAPL', 3, true);
+
+      expect(mockGet).toHaveBeenCalledWith('/earnings', {
+        symbol: 'AAPL',
+        limit: 3,
+        includeReportTimes: true
+      });
     });
 
     it('should handle optional limit parameter', async () => {
@@ -194,6 +218,19 @@ describe('CalendarClient', () => {
         from: '2024-01-01',
         to: '2024-01-31',
         includeReportTimes: true
+      });
+    });
+
+    it('should pass page', async () => {
+      mockGet.mockResolvedValue([]);
+
+      await calendarClient.getEarningsCalendar('2024-01-01', '2024-01-31', undefined, 2);
+
+      expect(mockGet).toHaveBeenCalledWith('/earnings-calendar', {
+        from: '2024-01-01',
+        to: '2024-01-31',
+        includeReportTimes: undefined,
+        page: 2
       });
     });
 

@@ -1037,10 +1037,11 @@ function registerStatementsExtendedTools(
     "Retrieve a company's owner earnings with the Owner Earnings API, which provides a more accurate representation of cash available to shareholders by adjusting net income. This metric is crucial for evaluating a company’s profitability from the perspective of investors.",
     {
       symbol: z.string().describe("Stock symbol"),
+      limit: z.number().optional().describe("Number of periods to return (default: 5)"),
     },
-    async ({ symbol }) => {
+    async ({ symbol, limit }) => {
       try {
-        const results = await statementsClient.getOwnerEarnings(symbol);
+        const results = await statementsClient.getOwnerEarnings(symbol, limit);
         return {
           content: [{ type: "text", text: JSON.stringify(results, null, 2) }],
         };

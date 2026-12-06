@@ -53,10 +53,11 @@ export function registerCalendarTools(
     {
       from_date: z.string().optional().describe("Start date (YYYY-MM-DD)"),
       to: z.string().optional().describe("End date (YYYY-MM-DD)"),
+      page: z.number().optional().describe("Page number, starting at 0 (default: 0)"),
     },
-    async ({ from_date: from, to }) => {
+    async ({ from_date: from, to, page }) => {
       try {
-        const results = await calendarClient.getDividendsCalendar(from, to);
+        const results = await calendarClient.getDividendsCalendar(from, to, page);
         return {
           content: [{ type: "text", text: JSON.stringify(results, null, 2) }],
         };
@@ -87,10 +88,14 @@ export function registerCalendarTools(
         .describe(
           "Optional limit on number of results (default: 100, max: 1000)"
         ),
+      includeReportTimes: z
+        .boolean()
+        .optional()
+        .describe("Include report period, confirmed/estimated flag and estimated report time"),
     },
-    async ({ symbol, limit }) => {
+    async ({ symbol, limit, includeReportTimes }) => {
       try {
-        const results = await calendarClient.getEarningsReports(symbol, limit);
+        const results = await calendarClient.getEarningsReports(symbol, limit, includeReportTimes);
         return {
           content: [{ type: "text", text: JSON.stringify(results, null, 2) }],
         };
@@ -120,10 +125,11 @@ export function registerCalendarTools(
         .boolean()
         .optional()
         .describe("Include report period, confirmed/estimated flag and estimated report time"),
+      page: z.number().optional().describe("Page number, starting at 0 (default: 0)"),
     },
-    async ({ from_date: from, to, includeReportTimes }) => {
+    async ({ from_date: from, to, includeReportTimes, page }) => {
       try {
-        const results = await calendarClient.getEarningsCalendar(from, to, includeReportTimes);
+        const results = await calendarClient.getEarningsCalendar(from, to, includeReportTimes, page);
         return {
           content: [{ type: "text", text: JSON.stringify(results, null, 2) }],
         };

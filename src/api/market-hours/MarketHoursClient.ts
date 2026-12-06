@@ -6,13 +6,15 @@ export class MarketHoursClient extends FMPClient {
   /**
    * Get market hours for a specific exchange
    * @param exchange Exchange name/code
+   * @param timestamp Optional Unix timestamp in seconds to evaluate the hours at (milliseconds are not understood by FMP)
    */
   async getExchangeMarketHours(
-    exchange: string
+    exchange: string,
+    timestamp?: number
   ): Promise<ExchangeMarketHours[]> {
     return super.get<ExchangeMarketHours[]>(
       "/exchange-market-hours",
-      { exchange }
+      { exchange, timestamp }
     );
   }
 
@@ -35,11 +37,14 @@ export class MarketHoursClient extends FMPClient {
 
   /**
    * Get market hours for all exchanges
+   * @param timestamp Optional Unix timestamp in seconds to evaluate the hours at (milliseconds are not understood by FMP)
    */
-  async getAllExchangeMarketHours(): Promise<ExchangeMarketHours[]> {
+  async getAllExchangeMarketHours(
+    timestamp?: number
+  ): Promise<ExchangeMarketHours[]> {
     return super.get<ExchangeMarketHours[]>(
       "/all-exchange-market-hours",
-      {}
+      { timestamp }
     );
   }
 }
