@@ -730,6 +730,17 @@ describe('StatementsClient', () => {
       });
       expect(result).toEqual(mockData);
     });
+
+    it('should pass limit', async () => {
+      mockGet.mockResolvedValue([]);
+
+      await statementsClient.getOwnerEarnings('AAPL', 2);
+
+      expect(mockGet).toHaveBeenCalledWith('/owner-earnings', {
+        symbol: 'AAPL',
+        limit: 2
+      });
+    });
   });
 
   describe('getFinancialReportsDates', () => {

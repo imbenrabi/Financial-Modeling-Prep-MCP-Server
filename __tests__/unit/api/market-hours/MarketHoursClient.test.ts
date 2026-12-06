@@ -47,6 +47,17 @@ describe('MarketHoursClient', () => {
       });
       expect(result).toEqual(mockData);
     });
+    it('should pass timestamp in seconds', async () => {
+      mockGet.mockResolvedValue([]);
+
+      await marketHoursClient.getExchangeMarketHours('NASDAQ', 1795532400);
+
+      expect(mockGet).toHaveBeenCalledWith('/exchange-market-hours', {
+        exchange: 'NASDAQ',
+        timestamp: 1795532400
+      });
+    });
+
     it('should handle API errors', async () => {
       const errorMessage = 'API Error';
       mockGet.mockRejectedValue(new Error(errorMessage));
@@ -184,6 +195,16 @@ describe('MarketHoursClient', () => {
       expect(mockGet).toHaveBeenCalledWith('/all-exchange-market-hours', {});
       expect(result).toEqual(mockData);
     });
+    it('should pass timestamp in seconds', async () => {
+      mockGet.mockResolvedValue([]);
+
+      await marketHoursClient.getAllExchangeMarketHours(1795532400);
+
+      expect(mockGet).toHaveBeenCalledWith('/all-exchange-market-hours', {
+        timestamp: 1795532400
+      });
+    });
+
     it('should handle API errors', async () => {
       const errorMessage = 'All Market Hours API Error';
       mockGet.mockRejectedValue(new Error(errorMessage));
