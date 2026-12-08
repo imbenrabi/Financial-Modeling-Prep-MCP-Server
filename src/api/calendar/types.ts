@@ -63,4 +63,9 @@ export interface StockSplit {
   date: string;
   numerator: number;
   denominator: number;
+  /**
+   * Confirmed live on `/splits` only (values seen: "stock-split", "spin-off"), so it is typed as a
+   * plain string. Optional because `/splits-calendar` shares this type and returned no rows to check.
+   */
+  splitType?: string;
 }

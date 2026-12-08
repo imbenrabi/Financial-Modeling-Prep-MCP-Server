@@ -453,7 +453,9 @@ export interface Ratios {
   solvencyRatio: number;
   cashRatio: number;
   priceToEarningsRatio: number;
+  priceToEarningsDilutedRatio: number;
   priceToEarningsGrowthRatio: number;
+  priceToEarningsDilutedGrowthRatio: number;
   forwardPriceToEarningsGrowthRatio: number;
   priceToBookRatio: number;
   priceToSalesRatio: number;
@@ -565,7 +567,9 @@ export interface FinancialRatiosTTM {
   solvencyRatioTTM: number;
   cashRatioTTM: number;
   priceToEarningsRatioTTM: number;
+  priceToEarningsDilutedRatioTTM: number;
   priceToEarningsGrowthRatioTTM: number;
+  priceToEarningsDilutedGrowthRatioTTM: number;
   forwardPriceToEarningsGrowthRatioTTM: number;
   priceToBookRatioTTM: number;
   priceToSalesRatioTTM: number;
