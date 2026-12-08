@@ -12,6 +12,7 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ### Changed
 - Moved to `toolception` `^0.10.0`. That release makes `@modelcontextprotocol/server`, `@modelcontextprotocol/node`, `fastify` and `zod` peer dependencies, so the server now lists `@modelcontextprotocol/node` (`^2.1.2`) itself; the other three were already listed. `verify:toolception` also checks that `@modelcontextprotocol/node` resolves to a single copy. No server code changed
+- Response types gain fields that a live FMP check confirmed: optional `splitType` on `StockSplit` (confirmed on `/splits` only; values seen: `stock-split`, `spin-off`), `priceToEarningsDilutedRatio` and `priceToEarningsDilutedGrowthRatio` on the ratios type, and their `TTM` versions on the ratios-ttm type. Tools already returned these fields, so this changes only the TypeScript types. IPO `dealSize`, ESG benchmark `period` and ETF info `isActivelyTrading` stay untyped until a plan that can call those endpoints confirms them
 
 ### Fixed
 - `--help` said server configuration beats session configuration for every setting. It now lists the mode and tool set order (CLI, environment, defaults) and the token order (session `?config=`, then `--fmp-token`, then `FMP_ACCESS_TOKEN`), and says dynamic mode starts with 5 meta-tools, not 3
