@@ -7,6 +7,9 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+### Changed
+- Moved to `toolception` `^0.10.0`. That release makes `@modelcontextprotocol/server`, `@modelcontextprotocol/node`, `fastify` and `zod` peer dependencies, so the server now lists `@modelcontextprotocol/node` (`^2.1.2`) itself; the other three were already listed. `verify:toolception` also checks that `@modelcontextprotocol/node` resolves to a single copy. No server code changed
+
 ### Added
 - Optional parameters that FMP documents and a live check confirmed: `page` on `getDividendsCalendar` and `getEarningsCalendar`, `includeReportTimes` on `getEarningsReports`, `timestamp` (Unix seconds) on `getExchangeMarketHours` and `getAllExchangeMarketHours`, and `limit` on `getOwnerEarnings`. Other documented but unsent parameters are not included: they could not be tested on the FMP plan used for the check
 

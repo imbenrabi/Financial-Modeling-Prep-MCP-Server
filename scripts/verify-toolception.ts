@@ -33,7 +33,7 @@ interface CheckResult {
 }
 
 const TOOLCEPTION_REPO = 'https://github.com/code-rabi/toolception.git';
-const SHARED_DEPS = ['@modelcontextprotocol/server', 'fastify', 'zod'];
+const SHARED_DEPS = ['@modelcontextprotocol/server', '@modelcontextprotocol/node', 'fastify', 'zod'];
 const TOKEN_MISSING = 'FMP_ACCESS_TOKEN is required';
 const STARTUP_POLLS = 60;
 const STARTUP_POLL_MS = 250;
