@@ -7,11 +7,11 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
-### Changed
-- Moved to `toolception` `^0.10.0`. That release makes `@modelcontextprotocol/server`, `@modelcontextprotocol/node`, `fastify` and `zod` peer dependencies, so the server now lists `@modelcontextprotocol/node` (`^2.1.2`) itself; the other three were already listed. `verify:toolception` also checks that `@modelcontextprotocol/node` resolves to a single copy. No server code changed
-
 ### Added
 - Optional parameters that FMP documents and a live check confirmed: `page` on `getDividendsCalendar` and `getEarningsCalendar`, `includeReportTimes` on `getEarningsReports`, `timestamp` (Unix seconds) on `getExchangeMarketHours` and `getAllExchangeMarketHours`, and `limit` on `getOwnerEarnings`. Other documented but unsent parameters are not included: they could not be tested on the FMP plan used for the check
+
+### Changed
+- Moved to `toolception` `^0.10.0`. That release makes `@modelcontextprotocol/server`, `@modelcontextprotocol/node`, `fastify` and `zod` peer dependencies, so the server now lists `@modelcontextprotocol/node` (`^2.1.2`) itself; the other three were already listed. `verify:toolception` also checks that `@modelcontextprotocol/node` resolves to a single copy. No server code changed
 
 ### Fixed
 - `--help` said server configuration beats session configuration for every setting. It now lists the mode and tool set order (CLI, environment, defaults) and the token order (session `?config=`, then `--fmp-token`, then `FMP_ACCESS_TOKEN`), and says dynamic mode starts with 5 meta-tools, not 3
