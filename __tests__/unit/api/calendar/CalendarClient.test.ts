@@ -373,7 +373,8 @@ describe('CalendarClient', () => {
           symbol: 'AAPL',
           date: '2020-08-31',
           numerator: 4,
-          denominator: 1
+          denominator: 1,
+          splitType: 'stock-split'
         }
       ];
       mockGet.mockResolvedValue(mockData);
@@ -415,7 +416,8 @@ describe('CalendarClient', () => {
           symbol: 'TSLA',
           date: '2022-08-25',
           numerator: 3,
-          denominator: 1
+          denominator: 1,
+          splitType: 'stock-split'
         }
       ];
       mockGet.mockResolvedValue(mockData);

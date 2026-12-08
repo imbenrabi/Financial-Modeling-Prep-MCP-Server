@@ -63,4 +63,6 @@ export interface StockSplit {
   date: string;
   numerator: number;
   denominator: number;
+  /** Seen live: "stock-split" and "spin-off". Typed as string because the full set is unknown. */
+  splitType: string;
 }
