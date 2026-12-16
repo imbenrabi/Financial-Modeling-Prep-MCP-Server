@@ -1,10 +1,11 @@
 # Financial Modeling Prep MCP Server
 
-<a href="https://www.npmjs.com/package/financial-modeling-prep-mcp-server"><img src="https://img.shields.io/npm/v/financial-modeling-prep-mcp-server.svg" alt="npm version" height="28"></a>
-<a href="LICENSE"><img src="https://img.shields.io/npm/l/financial-modeling-prep-mcp-server.svg" alt="license" height="28"></a>
-<a href="https://lightnow.ai/servers/io.github.imbenrabi/financial-modeling-prep-mcp-server"><img src="https://lightnow.ai/badge/io.github.imbenrabi/financial-modeling-prep-mcp-server?variant=listed" alt="Listed on LightNow" height="28"></a>
-<a href="https://mcptry.com/servers/io.github.imbenrabi/financial-modeling-prep-mcp-server"><img src="https://mcptry.com/badge/io.github.imbenrabi/financial-modeling-prep-mcp-server" alt="mcptry" height="28"></a>
-<a href="https://mcprush.com/to/financial-modeling-prep-mcp?ref=badge"><img src="https://mcprush.com/badge/financial-modeling-prep-mcp/score.svg" alt="Financial Modeling Prep MCP on mcprush" height="28"></a>
+[![npm version](https://img.shields.io/npm/v/financial-modeling-prep-mcp-server.svg)](https://www.npmjs.com/package/financial-modeling-prep-mcp-server)
+[![license](https://img.shields.io/npm/l/financial-modeling-prep-mcp-server.svg)](LICENSE)
+[![Listed on LightNow](https://lightnow.ai/badge/io.github.imbenrabi/financial-modeling-prep-mcp-server?variant=listed)](https://lightnow.ai/servers/io.github.imbenrabi/financial-modeling-prep-mcp-server)
+[![mcptry](https://mcptry.com/badge/io.github.imbenrabi/financial-modeling-prep-mcp-server)](https://mcptry.com/servers/io.github.imbenrabi/financial-modeling-prep-mcp-server)
+[![Financial Modeling Prep MCP on mcprush](https://mcprush.com/badge/financial-modeling-prep-mcp/score.svg)](https://mcprush.com/to/financial-modeling-prep-mcp?ref=badge)
+
 <a href="https://serverdex.io/server/io-github-imbenrabi-financial-modeling-prep-mcp-server?utm_source=badge"><img src="https://serverdex.io/brand/badge.svg" alt="Financial Modeling Prep MCP Server — listed on Serverdex" height="28"></a>
 
 A Model Context Protocol (MCP) server for the [Financial Modeling Prep](https://financialmodelingprep.com/) API, exposing 267 financial data tools to AI assistants.
