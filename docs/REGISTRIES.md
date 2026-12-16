@@ -23,5 +23,8 @@ Where this server is published or listed.
 - **URL:** https://mcprush.com/to/financial-modeling-prep-mcp?ref=badge
 - **Tools list:** reads tools from the `remotes` URL in `server.json`. See the MCP Registry entry above.
 
+## Serverdex
+- **URL:** https://serverdex.io/server/io-github-imbenrabi-financial-modeling-prep-mcp-server
+
 ## Smithery.ai
 - **Status:** not currently listed. The repo still has a `smithery.yaml` (a container build from the `Dockerfile`), but there is no live Smithery listing to link to.

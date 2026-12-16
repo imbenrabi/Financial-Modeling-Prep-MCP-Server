@@ -6,6 +6,8 @@
 [![mcptry](https://mcptry.com/badge/io.github.imbenrabi/financial-modeling-prep-mcp-server)](https://mcptry.com/servers/io.github.imbenrabi/financial-modeling-prep-mcp-server)
 [![Financial Modeling Prep MCP on mcprush](https://mcprush.com/badge/financial-modeling-prep-mcp/score.svg)](https://mcprush.com/to/financial-modeling-prep-mcp?ref=badge)
 
+<a href="https://serverdex.io/server/io-github-imbenrabi-financial-modeling-prep-mcp-server?utm_source=badge"><img src="https://serverdex.io/brand/badge.svg" alt="Financial Modeling Prep MCP Server — listed on Serverdex" height="28"></a>
+
 A Model Context Protocol (MCP) server for the [Financial Modeling Prep](https://financialmodelingprep.com/) API, exposing 267 financial data tools to AI assistants.
 
 ## Features
@@ -106,6 +108,7 @@ This server is listed on multiple MCP registries for easy discovery:
 - [LightNow](https://lightnow.ai/servers/io.github.imbenrabi/financial-modeling-prep-mcp-server)
 - [mcptry](https://mcptry.com/servers/io.github.imbenrabi/financial-modeling-prep-mcp-server)
 - [mcprush](https://mcprush.com/to/financial-modeling-prep-mcp?ref=badge)
+- [Serverdex](https://serverdex.io/server/io-github-imbenrabi-financial-modeling-prep-mcp-server)
 
 See [docs/REGISTRIES.md](docs/REGISTRIES.md) for the details of each listing.
 
