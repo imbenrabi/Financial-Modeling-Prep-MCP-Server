@@ -57,7 +57,7 @@ fmp-mcp --fmp-token=YOUR_FMP_API_KEY
 
 ## Installation
 
-**Prerequisites:** Node.js 25.3.0 or higher (for v2.6.0+). For older versions (v2.5.x and below), Node.js 20+ is required.
+**Prerequisites:** Node.js 26.15.1 or higher (for releases after v2.10.0). v2.6.0 to v2.10.0 need 25.3.0 or higher, and v2.5.x and below need 20+.
 
 Choose the method that fits your workflow:
 

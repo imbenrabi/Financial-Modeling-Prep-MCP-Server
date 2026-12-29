@@ -10,6 +10,13 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 ### Added
 - Serverdex badge in the README and Serverdex entry in the registry list
 
+### Changed
+- **Node.js 26.15.1 or later is now required** (was 25.3.0). Node 25 reached end of life on 2026-06-01, and Node 26 before 26.15.1 has a critical `JSON.parse` flaw ([CVE-2026-143945](https://nodejs.org/en/blog/vulnerability/december-2026-json-parse-vulnerability)). The Docker image, CI and the release workflow use Node 26
+
+### Security
+- `axios` must now be `^1.22.0` (locked at 1.23.0), which clears [GHSA-6746-99mh-37fc](https://github.com/advisories/GHSA-6746-99mh-37fc) and [GHSA-26pv-57r2-4g6r](https://github.com/advisories/GHSA-26pv-57r2-4g6r)
+- Lockfile refresh clears the remaining `npm audit` findings: `semver` 7.8.6, `hono` 4.13.28, and `vite` 8.4.6 (test runner only)
+
 ## [2.10.0] - 2026-12-08
 
 ### Added

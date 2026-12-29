@@ -55,7 +55,7 @@
   "dependencies": {
     "@modelcontextprotocol/node": "^2.1.2",
     "@modelcontextprotocol/server": "^2.4.0",
-    "axios": "^1.13.2",
+    "axios": "^1.22.0",
     "commander": "^14.0.0",
     "fastify": "^5.12.5",
     "minimist": "^1.2.8",
@@ -74,7 +74,7 @@
     "vitest": "^4.1.12"
   },
   "engines": {
-    "node": ">=25.3.0",
+    "node": ">=26.15.1",
     "npm": ">=11.11.0"
   },
   "repository": {

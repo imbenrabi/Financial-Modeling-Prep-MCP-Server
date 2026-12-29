@@ -2,7 +2,7 @@
 
 ## Prerequisites
 
-- Node.js >= 25.3.0
+- Node.js >= 26.15.1
 - npm >= 11.11.0
 
 ## Setup
