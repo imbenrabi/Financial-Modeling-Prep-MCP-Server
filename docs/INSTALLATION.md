@@ -2,7 +2,7 @@
 
 ## Prerequisites
 
-- Node.js 26.15.1 or higher (for releases after v2.10.0). v2.6.0 to v2.10.0 need 25.3.0 or higher, and v2.5.x and below need 20+.
+- Node.js 26.15.1 or higher (for v2.11.0+). v2.6.0 to v2.10.0 need 25.3.0 or higher, and v2.5.x and below need 20+.
 - npm >= 11.11.0
 - A Financial Modeling Prep API key
 
