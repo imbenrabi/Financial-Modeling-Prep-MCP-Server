@@ -1,4 +1,6 @@
 import { describe, it, expect } from 'vitest';
+import { z } from 'zod';
+import { checkSchemaBudget, defineAuditedMcpTool, type McpToolDefinition } from 'mcp-schema-budget';
 import { MODULE_ADAPTERS } from '../../../src/toolception-adapters/moduleAdapters.js';
 
 /**
@@ -22,6 +24,7 @@ const isZodInputSchema = (schema: unknown): boolean => {
  * loading broke, which would make an empty non-Zod list pass trivially.
  */
 const MIN_EXPECTED_TOOLS = 250;
+const MAX_SINGLE_TOOL_SCHEMA_TOKENS = 1200;
 
 describe('toolception input schema compatibility', () => {
   it('gives every tool a Zod input schema', async () => {
@@ -40,5 +43,36 @@ describe('toolception input schema compatibility', () => {
 
     expect(toolCount).toBeGreaterThan(MIN_EXPECTED_TOOLS);
     expect(nonZodTools).toEqual([]);
+  });
+
+  it('passes cross-client MCP JSON Schema dialect checks, parameter descriptions, and per-tool token budgets', async () => {
+    const auditedTools: McpToolDefinition[] = [];
+
+    for (const loader of Object.values(MODULE_ADAPTERS)) {
+      const tools = await loader({ accessToken: 'test-token' });
+      for (const tool of tools) {
+        const schemaRecord = tool.inputSchema as Record<string, z.ZodTypeAny>;
+        const zodSchema = isZodSchema(tool.inputSchema)
+          ? tool.inputSchema
+          : z.object(schemaRecord);
+        auditedTools.push(
+          defineAuditedMcpTool({
+            name: tool.name,
+            description: tool.description,
+            inputSchema: zodSchema as unknown as Record<string, unknown>,
+          })
+        );
+      }
+    }
+
+    const report = checkSchemaBudget(auditedTools, {
+      targetDialects: ['mcp-2026-core', 'anthropic-claude', 'google-gemini'],
+      requireDescriptions: true,
+      maxToolTokens: MAX_SINGLE_TOOL_SCHEMA_TOKENS,
+    });
+
+    expect(report.toolCount).toBeGreaterThan(MIN_EXPECTED_TOOLS);
+    expect(report.dialectIssues).toEqual([]);
+    expect(report.budgetViolations).toEqual([]);
   });
 });

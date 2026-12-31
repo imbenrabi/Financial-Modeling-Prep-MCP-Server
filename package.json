@@ -68,6 +68,7 @@
     "@types/node": "^25.0.0",
     "@vitest/coverage-v8": "^4.1.12",
     "knip": "^6.9.0",
+    "mcp-schema-budget": "^0.1.2",
     "oxlint": "^1.62.0",
     "tsx": "^4.19.2",
     "typescript": "^5.9.2",
