@@ -90,7 +90,7 @@ export function registerDCFTools(server: ToolRegistrar, accessToken?: string): v
         marketRiskPremium: z.number().optional().describe("Market risk premium"),
         beta: z.number().optional().describe("Beta"),
         riskFreeRate: z.number().optional().describe("Risk-free rate"),
-      }),
+      }).describe("Custom DCF valuation assumptions and financial parameters"),
     },
     async ({ input }) => {
       try {
@@ -138,7 +138,7 @@ export function registerDCFTools(server: ToolRegistrar, accessToken?: string): v
         marketRiskPremium: z.number().optional().describe("Market risk premium"),
         beta: z.number().optional().describe("Beta"),
         riskFreeRate: z.number().optional().describe("Risk-free rate"),
-      }),
+      }).describe("Custom levered DCF valuation assumptions and financial parameters"),
     },
     async ({ input }) => {
       try {
